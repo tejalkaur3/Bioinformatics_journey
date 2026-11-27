@@ -181,6 +181,8 @@ def main():
 
     # --- Leakage-Free Train/Test Split & Preprocessing ---
     # Notice: raw potency ('pIC50') and IDs/SMILES are excluded from X
+    feat_df = feat_df.dropna(subset=feature_cols + ["target"]).copy()
+    feat_df["target"] = feat_df["target"].astype(int)
     X = feat_df[feature_cols].copy()
     y = feat_df["target"].copy()
 
